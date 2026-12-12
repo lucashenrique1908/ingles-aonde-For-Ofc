@@ -1,0 +1,27 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build && node --env-file-if-exists=.env dist/main.js --development",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "migrate": "npm run build && node --env-file-if-exists=.env dist/migrate.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "@nestjs/swagger": "^11",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "typeorm": "~0.3.28",
+    "pg": "^8",
+    "helmet": "^8",
+    "class-transformer": "^0.5",
+    "class-validator": "^0.14"
+  },
+  "devDependencies": {
+    "@types/express": "^5"
+  }
+}
